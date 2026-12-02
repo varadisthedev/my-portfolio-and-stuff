@@ -7,7 +7,7 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter);
+  --font-sans: var(--font-space-grotesk);
   --font-mono: var(--font-jetbrains);
   --font-heading: var(--font-sora);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -116,32 +116,25 @@
 }
 
 @layer utilities {
-  .font-headline-xl {
-    font-family: var(--font-sora);
-    font-size: 4rem;
-    font-weight: 800;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-  }
   .font-headline-lg {
-    font-family: var(--font-sora);
+    font-family: var(--font-space-grotesk);
     font-size: 2.5rem;
     font-weight: 700;
     line-height: 1.2;
   }
   .font-headline-md {
-    font-family: var(--font-sora);
+    font-family: var(--font-space-grotesk);
     font-size: 1.5rem;
     font-weight: 600;
     line-height: 1.3;
   }
   .font-body-lg {
-    font-family: var(--font-inter);
+    font-family: var(--font-space-grotesk);
     font-size: 1.125rem;
     line-height: 1.6;
   }
   .font-body-md {
-    font-family: var(--font-inter);
+    font-family: var(--font-space-grotesk);
     font-size: 1rem;
     line-height: 1.6;
   }
@@ -154,21 +147,6 @@
   }
   .font-pixel {
     font-family: var(--font-pixel);
-  }
-  .grid-texture {
-    background-image:
-      linear-gradient(to right, #464554 1px, transparent 1px),
-      linear-gradient(to bottom, #464554 1px, transparent 1px);
-    background-size: 40px 40px;
-    opacity: 0.1;
-    mask-image: radial-gradient(circle at center, black, transparent 80%);
-  }
-}
-
-@media (max-width: 768px) {
-  .font-headline-xl {
-    font-size: 2.5rem;
-    line-height: 1.2;
   }
 }
 

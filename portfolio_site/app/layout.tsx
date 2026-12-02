@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Press_Start_2P, Sora } from "next/font/google";
+import { JetBrains_Mono, Press_Start_2P, Sora, Space_Grotesk } from "next/font/google";
 import { CustomCursor } from "@/components/layout/CustomCursor";
 import { DomainSlider } from "@/components/layout/DomainSlider";
 import { GithubGridBackground } from "@/components/layout/GithubGridBackground";
@@ -15,10 +15,10 @@ const sora = Sora({
   weight: ["600", "700", "800"],
 });
 
-const inter = Inter({
-  variable: "--font-inter",
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space-grotesk",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
 });
 
 const jetbrains = JetBrains_Mono({
@@ -36,8 +36,21 @@ const pixel = Press_Start_2P({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://portfolio.varadraut.dev"),
   title: site.title,
   description: site.description,
+  openGraph: {
+    title: site.title,
+    description: site.description,
+    url: "/",
+    siteName: site.title,
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: site.title,
+    description: site.description,
+  },
 };
 
 export default function RootLayout({
@@ -48,7 +61,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${sora.variable} ${inter.variable} ${jetbrains.variable} ${pixel.variable} dark h-full antialiased`}
+      className={`${sora.variable} ${spaceGrotesk.variable} ${jetbrains.variable} ${pixel.variable} dark h-full antialiased`}
     >
       <body className="min-h-full overflow-x-hidden bg-background text-foreground selection:bg-primary selection:text-primary-foreground">
         {/* Overscroll scrim: even with overscroll-behavior-y disabling the
