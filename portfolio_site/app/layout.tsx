@@ -5,7 +5,7 @@ import { DomainSlider } from "@/components/layout/DomainSlider";
 import { GithubGridBackground } from "@/components/layout/GithubGridBackground";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
-import { SiteLoader } from "@/components/layout/SiteLoader";
+// import { SiteLoader } from "@/components/layout/SiteLoader";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -85,7 +85,7 @@ export default function RootLayout({
           intensity={0.75}
         />
         <CustomCursor />
-        <SiteLoader />
+        {/* <SiteLoader /> */}
         <SiteHeader />
         <DomainSlider />
         <main>{children}</main>

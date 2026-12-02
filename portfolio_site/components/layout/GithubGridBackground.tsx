@@ -1,8 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
-import { SITE_LOADED_EVENT } from "@/lib/siteLoaderEvent";
+// import { SITE_LOADED_EVENT } from "@/lib/siteLoaderEvent";
 
 /** GitHub's own dark-mode contribution-graph scale (levels 0–4) — reused
  * verbatim so this background and the real GitHubCalendar in
@@ -93,6 +93,10 @@ export function GithubGridBackground({
   // visually and skips several seconds of pointless repaints on every load.
   // The fallback timeout means a missed/renamed event never leaves the grid
   // permanently blank.
+  // SiteLoader is currently commented out in app/layout.tsx, so start immediately
+  // instead of waiting 4.2s on SITE_LOADED_EVENT.
+  const ready = true;
+  /*
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
@@ -105,6 +109,7 @@ export function GithubGridBackground({
       window.clearTimeout(fallback);
     };
   }, [ready]);
+  */
 
   const buildCells = useCallback((count: number) => {
     const cells: Cell[] = new Array(count);

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { HashLink } from "@/components/layout/HashLink";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { Button } from "@/components/ui/button";
@@ -55,10 +55,10 @@ export function HeroSection() {
           <div className="relative mt-2 flex flex-col gap-4 pt-2 sm:flex-row">
 
             <Button asChild size="lg" className="h-auto px-8 py-4 font-code-label uppercase">
-              <Link href={heroContent.primaryCta.href}>
+              <HashLink href={heroContent.primaryCta.href}>
                 {heroContent.primaryCta.label}
                 <ArrowDown className="size-[18px]" />
-              </Link>
+              </HashLink>
             </Button>
 
 
@@ -68,10 +68,10 @@ export function HeroSection() {
               size="lg"
               className="h-auto border-outline-variant bg-transparent px-8 py-4 font-code-label uppercase text-foreground hover:border-primary"
             >
-              <Link href={heroContent.secondaryCta.href}>
+              <HashLink href={heroContent.secondaryCta.href}>
                 {heroContent.secondaryCta.label}
                 <ArrowUpRight className="size-[18px]" />
-              </Link>
+              </HashLink>
             </Button>
 
           </div>

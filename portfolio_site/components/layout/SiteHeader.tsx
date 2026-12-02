@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import { HashLink } from "@/components/layout/HashLink";
 import { motion } from "motion/react";
 import { Download, Menu, X } from "lucide-react";
 import { mainNav } from "@/lib/routes";
@@ -64,12 +64,12 @@ export function SiteHeader() {
     <header className="fixed inset-x-0 top-4 z-50 flex justify-center px-(--spacing-margin-mobile)">
       <div className="relative">
         <nav className="flex items-center gap-1 border border-outline-variant/60 bg-background/60 px-2 py-2 shadow-[0_8px_30px_rgba(0,0,0,0.35)] backdrop-blur-xl">
-          <Link
+          <HashLink
             href="/#home"
             className="mr-1 hidden pl-2 font-code-label text-foreground sm:block"
           >
             {site.name.split(" ")[0]}
-          </Link>
+          </HashLink>
 
           <div className="hidden items-center gap-1 md:flex">
             {NAV_ITEMS.map((item) => {
@@ -101,7 +101,7 @@ export function SiteHeader() {
                   <Download className="size-3.5" aria-hidden="true" />
                 </a>
               ) : (
-                <Link
+                <HashLink
                   key={item.id}
                   href={item.href}
                   onClick={() => setActiveId(item.id)}
@@ -109,7 +109,7 @@ export function SiteHeader() {
                 >
                   {pill}
                   {item.label}
-                </Link>
+                </HashLink>
               );
             })}
           </div>
@@ -150,14 +150,14 @@ export function SiteHeader() {
                   <Download className="size-3.5" aria-hidden="true" />
                 </a>
               ) : (
-                <Link
+                <HashLink
                   key={item.id}
                   href={item.href}
                   onClick={onClick}
                   className={className}
                 >
                   {item.label}
-                </Link>
+                </HashLink>
               );
             })}
           </div>
