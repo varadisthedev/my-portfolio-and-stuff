@@ -178,7 +178,7 @@ export function ResumeDownload() {
         </button>
       </div>
       <span className="max-w-[11rem] text-center font-code-label text-[11px] tracking-wide text-muted-foreground uppercase">
-        Scroll down and hold for résumé
+        Tap to download my Resume
       </span>
     </div>
   );
