@@ -232,12 +232,12 @@ function SnakeTrail({
     const container = containerRef.current;
     const io = container
       ? new IntersectionObserver(
-          ([entry]) => {
-            if (entry.isIntersecting) controls.play();
-            else controls.pause();
-          },
-          { threshold: 0 }
-        )
+        ([entry]) => {
+          if (entry.isIntersecting) controls.play();
+          else controls.pause();
+        },
+        { threshold: 0 }
+      )
       : null;
     if (container && io) io.observe(container);
 
@@ -304,7 +304,7 @@ export function TechStackSection() {
         </h2>
 
         <div className="relative mt-(--spacing-stack-md)">
-          <PixelCat size={6} delay={2.4} className="-top-13 right-10" text="Damn, that's a lot of tech!" />
+          <PixelCat size={6} delay={2.4} className="-top-13 right-10" text="These are all the tools i use!" />
 
           <div className="border border-outline-variant bg-background p-6 md:p-8">
             {/* Frontend -> Backend -> Database, traced by a single traveling
@@ -320,12 +320,12 @@ export function TechStackSection() {
               painted over by them, which is why the top/bottom edges (fully
               inside each box) were disappearing while the left/right edges
               (bleeding into the transparent connector gaps) stayed visible. */}
-              <SnakeTrail
+              {/* <SnakeTrail
                 containerRef={containerRef}
                 frontendRef={frontendRef}
                 backendRef={backendRef}
                 databaseRef={databaseRef}
-              />
+              /> */}
             </div>
 
             {/* Tools & DevOps: the layer underneath everything above */}

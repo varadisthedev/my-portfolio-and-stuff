@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion } from "motion/react";
-import { Menu, X } from "lucide-react";
+import { Download, Menu, X } from "lucide-react";
 import { mainNav } from "@/lib/routes";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -94,10 +94,11 @@ export function SiteHeader() {
                   href={item.href}
                   download
                   onClick={() => setActiveId(item.id)}
-                  className={className}
+                  className={cn(className, "inline-flex items-center gap-1.5")}
                 >
                   {pill}
                   {item.label}
+                  <Download className="size-3.5" aria-hidden="true" />
                 </a>
               ) : (
                 <Link
@@ -143,9 +144,10 @@ export function SiteHeader() {
                   href={item.href}
                   download
                   onClick={onClick}
-                  className={className}
+                  className={cn(className, "flex items-center gap-1.5")}
                 >
                   Download {item.label}
+                  <Download className="size-3.5" aria-hidden="true" />
                 </a>
               ) : (
                 <Link
